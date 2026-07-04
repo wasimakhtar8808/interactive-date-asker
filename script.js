@@ -479,33 +479,108 @@ const customRestContainer = document.getElementById('custom-restaurant-container
 
 restaurantBackBtn.addEventListener('click', () => navigateToStep(2));
 
-function generateRestaurants() {
+async function generateRestaurants() {
   const container = document.getElementById('restaurant-list-container');
-  container.innerHTML = '';
+  container.innerHTML = '<div style="padding: 20px; font-weight: 500; color: var(--color-secondary);">🔍 Fetching real restaurants in ' + state.city + '...</div>';
   customRestContainer.classList.add('hidden');
   customRestInput.value = '';
   restaurantNextBtn.disabled = true;
   state.selectedRestaurant = '';
   state.isCustomRestaurant = false;
 
-  const key = state.city.toLowerCase().replace(/[^a-z]/g, '');
-  let list = restaurantDatabase[key];
+  document.getElementById('restaurant-subtitle').textContent = `Looking up romantic spots in ${state.city}...`;
+
+  let list = [];
   
-  if (!list) {
-    // Dynamically generate fallback list using city name to make it not fixed!
-    list = [
+  try {
+    // 1. Geocode city name to lat/lon using Nominatim
+    const geocodeUrl = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(state.city)}&format=json&limit=1`;
+    const geoResponse = await fetch(geocodeUrl, {
+      headers: { 'User-Agent': 'InteractiveDatePlanner/1.0' }
+    });
+    if (!geoResponse.ok) throw new Error('Geocoding failed');
+    const geoData = await geoResponse.json();
+    
+    if (geoData && geoData.length > 0) {
+      const lat = geoData[0].lat;
+      const lon = geoData[0].lon;
+      
+      // 2. Fetch restaurants from Overpass API within 5km radius
+      const overpassQuery = `
+        [out:json][timeout:15];
+        (
+          node["amenity"="restaurant"](around:5000,${lat},${lon});
+          node["amenity"="cafe"](around:5000,${lat},${lon});
+        );
+        out 20;
+      `;
+      const overpassUrl = `https://overpass-api.de/api/interpreter?data=${encodeURIComponent(overpassQuery)}`;
+      const overpassResponse = await fetch(overpassUrl);
+      if (!overpassResponse.ok) throw new Error('Overpass fetch failed');
+      const overpassData = await overpassResponse.json();
+      
+      if (overpassData && overpassData.elements) {
+        const found = overpassData.elements
+          .filter(el => el.tags && el.tags.name)
+          .map(el => {
+            const cuisine = el.tags.cuisine ? el.tags.cuisine.split(';')[0] : '';
+            const desc = cuisine 
+              ? `${cuisine.charAt(0).toUpperCase() + cuisine.slice(1)} cuisine spot` 
+              : `${el.tags.amenity === 'cafe' ? 'Cozy local cafe' : 'Popular local restaurant'}`;
+            return {
+              name: el.tags.name,
+              desc: desc
+            };
+          });
+          
+        // Remove duplicates by name
+        const uniqueFound = [];
+        const seenNames = new Set();
+        for (const item of found) {
+          if (!seenNames.has(item.name.toLowerCase())) {
+            seenNames.add(item.name.toLowerCase());
+            uniqueFound.push(item);
+          }
+        }
+        
+        list = uniqueFound.slice(0, 5);
+      }
+    }
+  } catch (error) {
+    console.warn("Real-time restaurant search failed, loading pre-defined database.", error);
+  }
+
+  // If no restaurants found or fetch failed, load from local database
+  if (list.length === 0) {
+    const key = state.city.toLowerCase().replace(/[^a-z]/g, '');
+    const dbList = restaurantDatabase[key];
+    if (dbList) {
+      list = dbList;
+    } else {
+      list = [
+        { name: `The Garden Bistro of ${state.city} 🌿`, desc: "Lovely open-air dining surrounded by local plants and fairy lights." },
+        { name: `Sunset Vineyard Cafe in ${state.city} 🍷`, desc: "Relaxing spot with wine pairings and perfect sunset views." },
+        { name: `Moonlight Lounge of ${state.city} 🌙`, desc: "Cozy rooftop spot serving artisanal drinks and light appetizers." },
+        { name: `Sweetheart Cupcakes & Cafe in ${state.city} 🧁`, desc: "Indulging dessert cafe with floral walls and sweet treats." },
+        { name: `Little Italy ${state.city} 🍝`, desc: "Timeless candlelight Italian restaurant with romantic background music." }
+      ];
+    }
+  } else if (list.length < 5) {
+    // Fill up to 5 elements if we got fewer
+    const fillCount = 5 - list.length;
+    const fallbacks = [
       { name: `The Garden Bistro of ${state.city} 🌿`, desc: "Lovely open-air dining surrounded by local plants and fairy lights." },
       { name: `Sunset Vineyard Cafe in ${state.city} 🍷`, desc: "Relaxing spot with wine pairings and perfect sunset views." },
-      { name: `Moonlight Lounge of ${state.city} 🌙`, desc: "Cozy rooftop spot serving artisanal drinks and light appetizers." },
-      { name: `Sweetheart Cupcakes & Cafe in ${state.city} 🧁`, desc: "Indulging dessert cafe with floral walls and sweet treats." },
-      { name: `Little Italy ${state.city} 🍝`, desc: "Timeless candlelight Italian restaurant with romantic background music." }
+      { name: `Moonlight Lounge of ${state.city} 🌙`, desc: "Cozy rooftop spot serving artisanal drinks and light appetizers." }
     ];
+    list = [...list, ...fallbacks.slice(0, fillCount)];
   }
-  
-  // Set subtitle dynamically
+
+  // Clear container
+  container.innerHTML = '';
   document.getElementById('restaurant-subtitle').textContent = `Here are some popular spots in ${state.city}. Pick one or suggest your own!`;
 
-  // Render the database spots
+  // Render the retrieved spots
   list.forEach((item, index) => {
     const card = document.createElement('div');
     card.className = 'restaurant-card';
