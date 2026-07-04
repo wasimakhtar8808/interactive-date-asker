@@ -368,21 +368,71 @@ function stopConfetti() {
   particles = [];
 }
 
-// IP Geolocation detection
+// Accurate Geolocation detection (HTML5 + Reverse Geocoding, fallback to IP API)
 async function detectLocation() {
   const statusEl = document.getElementById('location-status');
   const inputEl = document.getElementById('location-input');
+  const nextBtn = document.getElementById('location-next-btn');
   
+  if (navigator.geolocation) {
+    statusEl.textContent = "📍 Requesting location access...";
+    navigator.geolocation.getCurrentPosition(
+      async (position) => {
+        const lat = position.coords.latitude;
+        const lon = position.coords.longitude;
+        statusEl.textContent = "📍 Resolving your city name...";
+        
+        try {
+          // Reverse geocode to get city name from Nominatim (100% free and keyless)
+          const response = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=jsonv2`, {
+            headers: { 'User-Agent': 'InteractiveDatePlanner/1.0' }
+          });
+          if (!response.ok) throw new Error('Reverse geocoding failed');
+          const data = await response.json();
+          
+          const addr = data.address || {};
+          const city = addr.city || addr.town || addr.village || addr.suburb || addr.municipality || addr.state_district || addr.state;
+          
+          if (city) {
+            state.city = city;
+            inputEl.value = city;
+            nextBtn.disabled = false;
+            statusEl.textContent = `📍 Automatically detected city: ${city}!`;
+            statusEl.className = 'location-status success';
+            generateRestaurants();
+          } else {
+            throw new Error('City name not found in address data');
+          }
+        } catch (err) {
+          console.warn("Reverse geocode failed, falling back to IP lookup.", err);
+          fallbackToIpLookup(statusEl, inputEl, nextBtn);
+        }
+      },
+      (error) => {
+        console.warn("Geolocation permission denied or timed out, falling back to IP lookup.", error);
+        fallbackToIpLookup(statusEl, inputEl, nextBtn);
+      },
+      { enableHighAccuracy: true, timeout: 6000 }
+    );
+  } else {
+    fallbackToIpLookup(statusEl, inputEl, nextBtn);
+  }
+}
+
+async function fallbackToIpLookup(statusEl, inputEl, nextBtn) {
+  statusEl.textContent = "📍 Fetching location via IP...";
   try {
     const response = await fetch('https://ipapi.co/json/');
-    if (!response.ok) throw new Error('API request failed');
+    if (!response.ok) throw new Error('IP API request failed');
     const data = await response.json();
     
     if (data.city) {
       state.city = data.city;
       inputEl.value = data.city;
-      statusEl.textContent = `📍 Automatically detected your city: ${data.city}!`;
+      nextBtn.disabled = false;
+      statusEl.textContent = `📍 Automatically detected city: ${data.city}!`;
       statusEl.className = 'location-status success';
+      generateRestaurants();
     } else {
       throw new Error('City info not found');
     }
@@ -545,80 +595,52 @@ async function generateRestaurants() {
   let list = [];
   
   try {
-    // 1. Geocode city name to lat/lon using Nominatim
-    const geocodeUrl = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(state.city)}&format=json&limit=1`;
-    const geoResponse = await fetch(geocodeUrl, {
+    // Fetch prominent restaurants in the city via Nominatim Keyword Search (ranked by OSM importance)
+    const searchUrl = `https://nominatim.openstreetmap.org/search?q=restaurants+in+${encodeURIComponent(state.city)}&format=jsonv2&addressdetails=1&limit=25`;
+    const response = await fetch(searchUrl, {
       headers: { 'User-Agent': 'InteractiveDatePlanner/1.0' }
     });
-    if (!geoResponse.ok) throw new Error('Geocoding failed');
-    const geoData = await geoResponse.json();
+    if (!response.ok) throw new Error('Nominatim restaurant search failed');
+    const geoData = await response.json();
     
     if (geoData && geoData.length > 0) {
-      const lat = geoData[0].lat;
-      const lon = geoData[0].lon;
-      
-      // 2. Fetch high-quality restaurants from Overpass API within 15km radius (looking for sit-down places with website/cuisine tags)
-      const overpassQuery = `
-        [out:json][timeout:20];
-        (
-          node["amenity"="restaurant"]["website"](around:15000,${lat},${lon});
-          node["amenity"="restaurant"]["cuisine"](around:15000,${lat},${lon});
-        );
-        out 35;
-      `;
-      const overpassUrl = `https://overpass-api.de/api/interpreter?data=${encodeURIComponent(overpassQuery)}`;
-      const overpassResponse = await fetch(overpassUrl);
-      if (!overpassResponse.ok) throw new Error('Overpass fetch failed');
-      const overpassData = await overpassResponse.json();
-      
-      let elements = [];
-      if (overpassData && overpassData.elements) {
-        elements = overpassData.elements;
-      }
-      
-      // Fallback: If we got fewer than 8 high-quality restaurants, run a broader search for any restaurant in the area
-      if (elements.length < 8) {
-        const fallbackQuery = `
-          [out:json][timeout:15];
-          node["amenity"="restaurant"](around:15000,${lat},${lon});
-          out 35;
-        `;
-        const fallbackUrl = `https://overpass-api.de/api/interpreter?data=${encodeURIComponent(fallbackQuery)}`;
-        const fallbackResponse = await fetch(fallbackUrl);
-        if (fallbackResponse.ok) {
-          const fallbackData = await fallbackResponse.json();
-          if (fallbackData && fallbackData.elements) {
-            elements = [...elements, ...fallbackData.elements];
-          }
-        }
-      }
-      
-      if (elements.length > 0) {
-        const found = elements
-          .filter(el => el.tags && el.tags.name)
-          .map(el => {
-            const cuisine = el.tags.cuisine ? el.tags.cuisine.split(';')[0] : '';
-            const desc = cuisine 
-              ? `${cuisine.charAt(0).toUpperCase() + cuisine.slice(1)} cuisine spot` 
-              : `${el.tags.amenity === 'cafe' ? 'Cozy local cafe' : 'Popular local restaurant'}`;
-            return {
-              name: el.tags.name,
-              desc: desc
-            };
-          });
+      const found = geoData
+        .filter(item => item.name || (item.display_name && item.display_name.split(',')[0]))
+        .map(item => {
+          const name = item.name || item.display_name.split(',')[0];
+          const addr = item.address || {};
           
-        // Remove duplicates by name
-        const uniqueFound = [];
-        const seenNames = new Set();
-        for (const item of found) {
-          if (!seenNames.has(item.name.toLowerCase())) {
-            seenNames.add(item.name.toLowerCase());
-            uniqueFound.push(item);
+          const parts = [];
+          if (addr.road) parts.push(addr.road);
+          if (addr.suburb) parts.push(addr.suburb);
+          if (addr.neighbourhood) parts.push(addr.neighbourhood);
+          
+          if (parts.length === 0) {
+            if (addr.city_district) parts.push(addr.city_district);
+            else if (addr.county) parts.push(addr.county);
           }
-        }
+          
+          const desc = parts.length > 0 
+            ? parts.slice(0, 2).join(', ') 
+            : `Highly rated spot in ${state.city}`;
+            
+          return {
+            name: name,
+            desc: desc
+          };
+        });
         
-        list = uniqueFound.slice(0, 15); // Show up to 15 elements!
+      // Remove duplicates by name
+      const uniqueFound = [];
+      const seenNames = new Set();
+      for (const item of found) {
+        if (!seenNames.has(item.name.toLowerCase())) {
+          seenNames.add(item.name.toLowerCase());
+          uniqueFound.push(item);
+        }
       }
+      
+      list = uniqueFound.slice(0, 15); // Show up to 15 elements!
     }
   } catch (error) {
     console.warn("Real-time restaurant search failed, loading pre-defined database.", error);
@@ -645,7 +667,7 @@ async function generateRestaurants() {
       ];
     }
   } else if (list.length < 10) {
-    // Fill up to 10 elements if we got fewer from Overpass
+    // Fill up to 10 elements if we got fewer from Nominatim
     const fillCount = 10 - list.length;
     const fallbacks = [
       { name: `The Garden Bistro of ${state.city} 🌿`, desc: "Lovely open-air dining surrounded by local plants and fairy lights." },

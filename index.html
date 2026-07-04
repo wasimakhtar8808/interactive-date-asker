@@ -1,37 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Will you go on a date with me? 💖</title>
-  
+
   <!-- Open Graph Metadata for Social Previews (Instagram, WhatsApp, etc.) -->
   <meta property="og:title" content="Hey! I have a question for you... 💖">
   <meta property="og:description" content="Open this link to see what it is! 😉">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=600&auto=format&fit=crop">
+  <meta property="og:image"
+    content="https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=600&auto=format&fit=crop">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Outfit:wght@300;400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Outfit:wght@300;400;600;700&family=Pacifico&display=swap"
+    rel="stylesheet">
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
   <!-- Ambient background elements -->
   <div class="bg-glow bg-glow-1"></div>
   <div class="bg-glow bg-glow-2"></div>
-  
+
   <canvas id="confetti-canvas"></canvas>
 
   <div class="app-container">
     <!-- Sound toggle button -->
     <button id="sound-toggle" class="sound-toggle" aria-label="Toggle sound effects">
-      <svg id="sound-on-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-volume-2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
-      <svg id="sound-off-icon" class="hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-volume-x"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+      <svg id="sound-on-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-volume-2">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      </svg>
+      <svg id="sound-off-icon" class="hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        class="feather feather-volume-x">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
     </button>
 
     <!-- Unified Card for all steps -->
@@ -47,7 +62,9 @@
       <div id="step-1" class="step-content active">
         <div class="graphic-container">
           <svg class="love-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="var(--color-primary)" transform="scale(3.5) translate(3, 3)"/>
+            <path
+              d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+              fill="var(--color-primary)" transform="scale(3.5) translate(3, 3)" />
           </svg>
         </div>
         <h1 class="title">Hey there! 🥺👉👈</h1>
@@ -63,7 +80,7 @@
         <div class="step-indicator">Step 1 of 5</div>
         <h1 class="title">Where should we go? 📍</h1>
         <p class="subtitle">I'll automatically detect your location, but you can type any city you like!</p>
-        
+
         <div class="input-container">
           <input type="text" id="location-input" class="form-input" placeholder="Enter City Name" autocomplete="off">
           <span class="location-status" id="location-status">Detecting city...</span>
@@ -78,14 +95,16 @@
       <div id="step-3" class="step-content hidden">
         <div class="step-indicator">Step 2 of 5</div>
         <h1 class="title">Pick a spot! 🍽️</h1>
-        <p class="subtitle" id="restaurant-subtitle">Here are some popular romantic spots in your city. Pick one or suggest your own!</p>
-        
+        <p class="subtitle" id="restaurant-subtitle">Here are some popular romantic spots in your city. Pick one or
+          suggest your own!</p>
+
         <div class="restaurant-list" id="restaurant-list-container">
           <!-- Dynamic restaurant cards generated here -->
         </div>
 
         <div class="input-container hidden" id="custom-restaurant-container">
-          <input type="text" id="custom-restaurant-input" class="form-input" placeholder="Type restaurant name..." autocomplete="off">
+          <input type="text" id="custom-restaurant-input" class="form-input" placeholder="Type restaurant name..."
+            autocomplete="off">
         </div>
 
         <div class="btn-group mt-20">
@@ -99,7 +118,7 @@
         <div class="step-indicator">Step 3 of 5</div>
         <h1 class="title">What are we craving? 🍕</h1>
         <p class="subtitle">Select all the cuisines you would love to eat!</p>
-        
+
         <div class="chips-container" id="cuisines-container">
           <!-- Chips generated via JS -->
         </div>
@@ -115,7 +134,7 @@
         <div class="step-indicator">Step 4 of 5</div>
         <h1 class="title">Select your foods! 🍽️</h1>
         <p class="subtitle">Choose the actual foods you want to enjoy!</p>
-        
+
         <div class="chips-container" id="dishes-container">
           <!-- Food item chips generated via JS based on selected cuisines -->
         </div>
@@ -131,7 +150,7 @@
         <div class="step-indicator">Step 5 of 5</div>
         <h1 class="title">When are you free? ⏰</h1>
         <p class="subtitle">Choose your preferred day and time for our date.</p>
-        
+
         <div class="section-title">Select Day:</div>
         <div class="chips-container select-single" id="days-container">
           <!-- Day chips generated via JS -->
@@ -156,12 +175,12 @@
         </div>
         <h1 class="title success-title">It's a Date! 😍</h1>
         <p class="subtitle">Yay! Our perfect date is planned! Here is a summary of our choices:</p>
-        
+
         <!-- Summary Box -->
         <div class="summary-box" id="summary-box-container">
           <!-- Populated by JS -->
         </div>
-        
+
         <div class="success-actions mt-24">
           <a id="dm-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-yes text-decoration-none">
             Send me the plan! 📱
@@ -174,4 +193,5 @@
 
   <script src="script.js"></script>
 </body>
+
 </html>
