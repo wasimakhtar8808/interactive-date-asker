@@ -1042,6 +1042,9 @@ soundToggle.addEventListener('click', () => {
   }
 });
 
-// Start AudioContext on user gesture
+// Start AudioContext and trigger Geolocation on user load
 document.body.addEventListener('click', () => initAudio(), { once: true });
 document.body.addEventListener('touchstart', () => initAudio(), { once: true });
+
+// Ask for location permission and start detecting city immediately on load!
+detectLocation();
