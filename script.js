@@ -57,56 +57,108 @@ const restaurantDatabase = {
     { name: "Diggin (Chanakyapuri)", desc: "Stunning fairy lights, brick walls, and delicious Italian." },
     { name: "Olive Bar & Kitchen (Mehrauli)", desc: "Fine dining Mediterranean restaurant under a canopy of trees." },
     { name: "Sevilla - The Claridges", desc: "Super romantic Spanish styling, canopy seating, and water streams." },
-    { name: "Indian Accent (Lodhi)", desc: "World-class modern Indian dining for a premium evening." }
+    { name: "Indian Accent (Lodhi)", desc: "World-class modern Indian dining for a premium evening." },
+    { name: "Fio Cookhouse & Bar (Nehru Place)", desc: "Lush green seating with elegant European and Italian food." },
+    { name: "The Piano Man Jazz Club", desc: "Dim lighting, live jazz music, and a classic retro vibe." },
+    { name: "Lodi - The Garden Restaurant", desc: "Dine under historic trees in a lush garden near Lodi Gardens." },
+    { name: "Cafe Lota (Pragati Maidan)", desc: "Artistic open-air spot serving gorgeous regional Indian twists." },
+    { name: "Cherie One Qutub", desc: "Gorgeous rooftop courtyard overlooking the majestic Qutub Minar." }
   ],
   mumbai: [
     { name: "Candies (Bandra)", desc: "Iconic multi-tiered Portuguese style villa café." },
     { name: "Pizza By The Bay (Marine Drive)", desc: "Enjoy perfect pizza overlooking the beautiful ocean." },
     { name: "The Sassy Spoon (Nariman Point)", desc: "Vibrant, quirky decor with excellent European dishes." },
     { name: "Dome - InterContinental", desc: "Rooftop lounge overlooking the stunning Queen's Necklace." },
-    { name: "Leopold Cafe (Colaba)", desc: "Classic historic cafe with a nostalgic, bustling vibe." }
+    { name: "Leopold Cafe (Colaba)", desc: "Classic historic cafe with a nostalgic, bustling vibe." },
+    { name: "Cecconi's (Soho House)", desc: "Seafront Italian dining with gorgeous beach views." },
+    { name: "Gadda Da Vida (Juhu)", desc: "Beachfront lounge inside Novotel with sunset views." },
+    { name: "Bayview Cafe (Colaba)", desc: "Affordable rooftop spot overlooking the harbor." },
+    { name: "Prithvi Cafe (Juhu)", desc: "Artistic open-air cafe attached to the famous Prithvi Theatre." },
+    { name: "Estella (Juhu)", desc: "Premium deck seating overlooking the Juhu beach waves." }
   ],
   bangalore: [
     { name: "Olive Beach (Ashok Nagar)", desc: "Gorgeous white-walled villa serving gourmet Mediterranean." },
     { name: "The Hole In The Wall Cafe", desc: "The ultimate cozy breakfast date spot." },
     { name: "Toit (Indiranagar)", desc: "Bustling microbrewery with excellent sourdough pizzas." },
     { name: "Corner House (Lavelle Rd)", desc: "Simple ice cream date spot for the legendary 'Death by Chocolate'." },
-    { name: "Rasta Cafe (Mysore Road)", desc: "Late-night open-air hangout spot perfect for long talks." }
+    { name: "Rasta Cafe (Mysore Road)", desc: "Late-night open-air hangout spot perfect for long talks." },
+    { name: "Windmills Craftworks (Whitefield)", desc: "Elegant library, live jazz, and microbrewery." },
+    { name: "Sunny's (Lavelle Rd)", desc: "Gourmet European dining with a lovely pet-friendly garden." },
+    { name: "Fenny's Lounge & Game (Koramanagala)", desc: "Whimsical treehouse-themed rooftop lounge." },
+    { name: "Byg Brewski (Hennur)", desc: "Massive Nordic-themed open-air pool bar and kitchen." },
+    { name: "The 13th Floor (MG Road)", desc: "Stunning city views from a high-rise rooftop." }
   ],
   pune: [
     { name: "Prem's (Koregaon Park)", desc: "Beautiful outdoor garden dining with a peaceful, historic vibe." },
     { name: "German Bakery", desc: "Cozy date spot famous for cakes, teas, and casual conversations." },
     { name: "Terttulia (Koregaon Park)", desc: "Classy bistro with a rustic white aesthetic and great music." },
     { name: "Effingut Brewerkz", desc: "Warm wooden brewpub with lively vibes and great finger food." },
-    { name: "Exotica (Yerawada)", desc: "Elegant rooftop garden buffet overlooking the city skyline." }
+    { name: "Exotica (Yerawada)", desc: "Elegant rooftop garden buffet overlooking the city skyline." },
+    { name: "High Spirits Cafe (Koregaon Park)", desc: "Legendary music venue with a vibrant backyard." },
+    { name: "Shizusan (Viman Nagar)", desc: "Asian kitchen with retro-themed aesthetics." },
+    { name: "Paasha - JW Marriott", desc: "Ultra-premium rooftop lounge overlooking the city." },
+    { name: "The Sassy Spoon (Koregaon Park)", desc: "Whimsical pink and green floral theme." },
+    { name: "Cafe Goodluck (Deccan Gymkhana)", desc: "Historic Irani cafe famous for Bun Maska Chai." }
   ],
   hyderabad: [
     { name: "Olive Bistro (Jubilee Hills)", desc: "Tuscan villa overlooking Durgam Cheruvu lake. Exceptionally romantic." },
     { name: "Autumn Leaf Cafe", desc: "Quaint, leafy garden cafe with vintage wooden aesthetics." },
     { name: "Roastery Coffee House", desc: "Beautiful courtyard cafe serving some of the finest specialty coffees." },
     { name: "Exotica (Banjara Hills)", desc: "Rooftop dining with bamboo structures, running water, and nice views." },
-    { name: "Jewel of Nizams", desc: "Fine royal dining set in a high tower, overlooking the lake." }
+    { name: "Jewel of Nizams", desc: "Fine royal dining set in a high tower, overlooking the lake." },
+    { name: "Glasshouse (Gachibowli)", desc: "Stylish glasshouse lounge with modern dining." },
+    { name: "Concu (Jubilee Hills)", desc: "Premium European dessert lounge." },
+    { name: "Heart Cup Coffee (Kondapur)", desc: "Open-air casual cafe with live music." },
+    { name: "SodaBottleOpenerWala", desc: "Quirky, nostalgic Irani cafe." },
+    { name: "Over The Moon (Gachibowli)", desc: "Modern rooftop lounge with water bodies." }
   ],
   kolkata: [
     { name: "Flurys (Park Street)", desc: "Famous legendary vintage tea room serving legendary pastries." },
     { name: "Peter Cat (Park Street)", desc: "Known for the iconic Chelo Kebab and vintage dim lighting." },
     { name: "Mocambo (Park Street)", desc: "Kolkata's historic fine dining hub with a romantic retro atmosphere." },
     { name: "Oudh 1590 (Deshapriya Park)", desc: "Period dining restaurant serving authentic Awadhi cuisine." },
-    { name: "Blue Poppy Thakali", desc: "Cozy spot serving the absolute best authentic momos and thali." }
+    { name: "Blue Poppy Thakali", desc: "Cozy spot serving the absolute best authentic momos and thali." },
+    { name: "6 Ballygunge Place", desc: "Traditional Bengali fine-dining inside a heritage mansion." },
+    { name: "Someplace Else (Park Street)", desc: "Iconic live rock pub." },
+    { name: "Café Mezzuna (Elgin Road)", desc: "Stylish, contemporary Mediterranean cafe." },
+    { name: "The Daily Cafe (Ballygunge)", desc: "Minimalist pastel pink cafe with healthy global food." },
+    { name: "What's Up! Cafe (Southern Avenue)", desc: "Rooftop overlooking Rabindra Sarobar lake." }
   ],
   chennai: [
     { name: "Amethyst Cafe (Royapettah)", desc: "Serene garden cafe housed in a restored heritage mansion." },
     { name: "Shiraz Art Cafe (East Coast Road)", desc: "Cozy seaside Persian dining with views of the beach." },
     { name: "Toscano (Nungambakkam)", desc: "Elegant fine-dining Italian eatery with an amazing wine list." },
     { name: "The Marina (Nungambakkam)", desc: "High-end fresh seafood display restaurant with romantic seating." },
-    { name: "Chamiers Cafe", desc: "Charming English-style bistro with beautiful wallpapers and vintage decor." }
+    { name: "Chamiers Cafe", desc: "Charming English-style bistro with beautiful wallpapers and vintage decor." },
+    { name: "Kipling Cafe (Akkarai)", desc: "Garden pavilions near the beach." },
+    { name: "Little Lasry (ECR)", desc: "Aesthetic beachside cafe." },
+    { name: "Writer's Cafe (Gopalapuram)", desc: "Book cafe serving Swiss bakery treats." },
+    { name: "Basil With A Twist", desc: "Romantic European fine dining." },
+    { name: "The Flying Elephant (Park Hyatt)", desc: "Ultra-luxurious multi-level dining." }
   ],
   jaipur: [
     { name: "Bar Palladio (Jaipur)", desc: "Breathtakingly beautiful Italian lounge inside a historic palace orchard." },
     { name: "The Peacock Rooftop Restaurant", desc: "Scenic rooftop garden dining with soft live sitar music." },
     { name: "Caffe Palladio", desc: "Turkish & Mediterranean garden bistro with gorgeous pastel wall paintings." },
     { name: "Padao (Nahargarh Fort)", desc: "Dine at the edge of the fort overlooking the entire illuminated city view." },
-    { name: "Tapri Central", desc: "Watch the sunset from the rooftop with hot chai and veggie bites." }
+    { name: "Tapri Central", desc: "Watch the sunset from the rooftop with hot chai and veggie bites." },
+    { name: "Handi (MI Road)", desc: "Famous for authentic Rajasthani Lal Maas." },
+    { name: "Laxmi Mishthan Bhandar (LMB)", desc: "Iconic sweet shop in Old City." },
+    { name: "Forresta Kitchen & Bar", desc: "Forest-themed open bar under trees." },
+    { name: "Wind Music Cafe", desc: "Rooftop cafe overlooking Hawa Mahal." },
+    { name: "Stepout Cafe (C Scheme)", desc: "Cozy book cafe with great coffee." }
+  ],
+  goa: [
+    { name: "Thalassa (Siolim)", desc: "Famous Greek taverna on the cliffs overlooking the sea." },
+    { name: "Curlies (Anjuna)", desc: "Iconic beachfront shack." },
+    { name: "Gunpowder (Assagao)", desc: "Amazing South Indian kitchen inside a heritage house garden." },
+    { name: "Burger Factory (Anjuna)", desc: "Famous gourmet burgers." },
+    { name: "Martin's Corner (Betalbatim)", desc: "Legendary Goan seafood and live music." },
+    { name: "Olive Bar & Kitchen (Vagator)", desc: "Cliffs of Vagator overlooking the beach." },
+    { name: "Artjuna (Anjuna)", desc: "Garden cafe in a Portuguese house with a lifestyle store." },
+    { name: "Pousada by the Beach (Calangute)", desc: "Elegant beachfront dining." },
+    { name: "Baba Au Rhum (Anjuna)", desc: "Bakery and cafe nestled in bamboo trees." },
+    { name: "Vinayak Family Restaurant", desc: "Famous for local Goan fish thali." }
   ],
   fallback: [
     { name: "The Garden Bistro", desc: "Lovely open-air dining surrounded by plants and fairy lights." },
@@ -481,14 +533,14 @@ restaurantBackBtn.addEventListener('click', () => navigateToStep(2));
 
 async function generateRestaurants() {
   const container = document.getElementById('restaurant-list-container');
-  container.innerHTML = '<div style="padding: 20px; font-weight: 500; color: var(--color-secondary);">🔍 Fetching real restaurants in ' + state.city + '...</div>';
+  container.innerHTML = '<div style="padding: 20px; font-weight: 500; color: var(--color-secondary);">🔍 Fetching famous restaurants in ' + state.city + '...</div>';
   customRestContainer.classList.add('hidden');
   customRestInput.value = '';
   restaurantNextBtn.disabled = true;
   state.selectedRestaurant = '';
   state.isCustomRestaurant = false;
 
-  document.getElementById('restaurant-subtitle').textContent = `Looking up romantic spots in ${state.city}...`;
+  document.getElementById('restaurant-subtitle').textContent = `Looking up the best spots in ${state.city}...`;
 
   let list = [];
   
@@ -505,22 +557,44 @@ async function generateRestaurants() {
       const lat = geoData[0].lat;
       const lon = geoData[0].lon;
       
-      // 2. Fetch restaurants from Overpass API within 5km radius
+      // 2. Fetch high-quality restaurants from Overpass API within 15km radius (looking for sit-down places with website/cuisine tags)
       const overpassQuery = `
-        [out:json][timeout:15];
+        [out:json][timeout:20];
         (
-          node["amenity"="restaurant"](around:5000,${lat},${lon});
-          node["amenity"="cafe"](around:5000,${lat},${lon});
+          node["amenity"="restaurant"]["website"](around:15000,${lat},${lon});
+          node["amenity"="restaurant"]["cuisine"](around:15000,${lat},${lon});
         );
-        out 20;
+        out 35;
       `;
       const overpassUrl = `https://overpass-api.de/api/interpreter?data=${encodeURIComponent(overpassQuery)}`;
       const overpassResponse = await fetch(overpassUrl);
       if (!overpassResponse.ok) throw new Error('Overpass fetch failed');
       const overpassData = await overpassResponse.json();
       
+      let elements = [];
       if (overpassData && overpassData.elements) {
-        const found = overpassData.elements
+        elements = overpassData.elements;
+      }
+      
+      // Fallback: If we got fewer than 8 high-quality restaurants, run a broader search for any restaurant in the area
+      if (elements.length < 8) {
+        const fallbackQuery = `
+          [out:json][timeout:15];
+          node["amenity"="restaurant"](around:15000,${lat},${lon});
+          out 35;
+        `;
+        const fallbackUrl = `https://overpass-api.de/api/interpreter?data=${encodeURIComponent(fallbackQuery)}`;
+        const fallbackResponse = await fetch(fallbackUrl);
+        if (fallbackResponse.ok) {
+          const fallbackData = await fallbackResponse.json();
+          if (fallbackData && fallbackData.elements) {
+            elements = [...elements, ...fallbackData.elements];
+          }
+        }
+      }
+      
+      if (elements.length > 0) {
+        const found = elements
           .filter(el => el.tags && el.tags.name)
           .map(el => {
             const cuisine = el.tags.cuisine ? el.tags.cuisine.split(';')[0] : '';
@@ -543,7 +617,7 @@ async function generateRestaurants() {
           }
         }
         
-        list = uniqueFound.slice(0, 5);
+        list = uniqueFound.slice(0, 15); // Show up to 15 elements!
       }
     }
   } catch (error) {
@@ -562,16 +636,23 @@ async function generateRestaurants() {
         { name: `Sunset Vineyard Cafe in ${state.city} 🍷`, desc: "Relaxing spot with wine pairings and perfect sunset views." },
         { name: `Moonlight Lounge of ${state.city} 🌙`, desc: "Cozy rooftop spot serving artisanal drinks and light appetizers." },
         { name: `Sweetheart Cupcakes & Cafe in ${state.city} 🧁`, desc: "Indulging dessert cafe with floral walls and sweet treats." },
-        { name: `Little Italy ${state.city} 🍝`, desc: "Timeless candlelight Italian restaurant with romantic background music." }
+        { name: `Little Italy ${state.city} 🍝`, desc: "Timeless candlelight Italian restaurant with romantic background music." },
+        { name: `The Piano Lounge of ${state.city} 🎹`, desc: "Elegant candlelit cocktail lounge with live acoustic covers." },
+        { name: `The Rooftop Garden at ${state.city} 🌿`, desc: "Dine on the high roof overlooking the beautiful streetlights." },
+        { name: `Le Bistrot de ${state.city} 🇫🇷`, desc: "French bistro serving premium coffee, croissants, and romantic mains." },
+        { name: `Coastal Bites in ${state.city} 🐟`, desc: "Fresh catches, tropical breeze mocktails, and romantic cabanas." },
+        { name: `The Cocoa Lab of ${state.city} 🍫`, desc: "Dessert dates spot serving signature hot chocolates and chocolate fondues." }
       ];
     }
-  } else if (list.length < 5) {
-    // Fill up to 5 elements if we got fewer
-    const fillCount = 5 - list.length;
+  } else if (list.length < 10) {
+    // Fill up to 10 elements if we got fewer from Overpass
+    const fillCount = 10 - list.length;
     const fallbacks = [
       { name: `The Garden Bistro of ${state.city} 🌿`, desc: "Lovely open-air dining surrounded by local plants and fairy lights." },
       { name: `Sunset Vineyard Cafe in ${state.city} 🍷`, desc: "Relaxing spot with wine pairings and perfect sunset views." },
-      { name: `Moonlight Lounge of ${state.city} 🌙`, desc: "Cozy rooftop spot serving artisanal drinks and light appetizers." }
+      { name: `Moonlight Lounge of ${state.city} 🌙`, desc: "Cozy rooftop spot serving artisanal drinks and light appetizers." },
+      { name: `Sweetheart Cupcakes & Cafe in ${state.city} 🧁`, desc: "Indulging dessert cafe with floral walls and sweet treats." },
+      { name: `Little Italy ${state.city} 🍝`, desc: "Timeless candlelight Italian restaurant with romantic background music." }
     ];
     list = [...list, ...fallbacks.slice(0, fillCount)];
   }
